@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 文档 - 不良事件上报摩擦系数分析器</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .header p {
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .endpoint {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .endpoint-header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .method {
+      background: #27ae60;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .method.post {
+      background: #2980b9;
+    }
+    .endpoint-path {
+      font-family: "Courier New", monospace;
+      font-size: 1.1rem;
+    }
+    .endpoint-desc {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #eee;
+    }
+    .endpoint-body {
+      padding: 1.5rem;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .params, .response {
+      margin-bottom: 1.5rem;
+    }
+    .param-item, .response-item {
+      margin-bottom: 0.75rem;
+    }
+    .param-name, .field-name {
+      font-family: "Courier New", monospace;
+      background: #f8f9fa;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      color: #e74c3c;
+      font-size: 0.9rem;
+    }
+    .param-type, .field-type {
+      color: #27ae60;
+      font-size: 0.85rem;
+      margin-left: 0.5rem;
+    }
+    .param-required {
+      background: #e74c3c;
+      color: white;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      margin-left: 0.3rem;
+    }
+    .param-desc, .field-desc {
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+    pre {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    code {
+      font-family: "Courier New", monospace;
+    }
+    .curl-command {
+      margin-bottom: 1rem;
+    }
+    .curl-label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+    }
+    .test-btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+      margin-top: 1rem;
+    }
+    .test-btn:hover {
+      background: #5568d3;
+    }
+    .test-result {
+      margin-top: 1rem;
+    }
+    .test-result pre {
+      max-height: 300px;
+    }
+    .nav {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav a {
+      color: #667eea;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .nav a:hover {
+      background: #f0f0ff;
+    }
+    .example-response {
+      border-left: 4px solid #667eea;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #667eea;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      font-size: 1.5rem;
+    }
+    .loading {
+      color: #666;
+      font-style: italic;
+    }
+    .error {
+      color: #e74c3c;
+      background: #fdf0ef;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .success {
+      color: #27ae60;
+      background: #eafaf1;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>API 文档</h1>
+    <p>不良事件上报摩擦系数分析器 REST API</p>
+  </div>
+
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">综合看板</a>
+      <a href="friction.html">摩擦分析</a>
+      <a href="nearmiss.html">近 miss 检测</a>
+      <a href="#friction-endpoint">/api/friction</a>
+      <a href="#nearmiss-endpoint">/api/nearmiss</a>
+      <a href="#summary-endpoint">/api/summary</a>
+      <a href="#recommendations-endpoint">/api/recommendations</a>
+      <a href="#history-trend-endpoint">/api/history/trend</a>
+    </div>
+
+    <!-- /api/friction -->
+    <div class="endpoint" id="friction-endpoint">
+      <div class="endpoint-header">
+        <span class="method">GET</span>
+        <span class="endpoint-path">/api/friction</span>
+      </div>
+      <div class="endpoint-desc">
+        获取摩擦系数分析数据，包括各科室的上报耗时、中断率等指标
+      </div>
+      <div class="endpoint-body">
+        <div class="params">
+          <div class="section-title">请求参数（Query String）</div>
+          <div class="param-item">
+            <span class="param-name">department</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定科室的数据（如：急诊科、内科、外科）</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">shift</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定班次的数据（如：day、night）</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">event_type</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定事件类型的数据</div>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="section-title">响应格式</div>
+          <pre class="example-response">{
+  "total_events": 210,
+  "overall_avg_duration": 5.2,
+  "overall_interruption_rate": 0.12,
+  "by_department": [
+    {
+      "department": "急诊科",
+      "avg_duration": 8.5,
+      "median_duration": 7.2,
+      "interruption_rate": 0.25,
+      "avg_modifications": 2.3,
+      "reopen_rate": 0.08
+    }
+  ],
+  "by_shift": [...],
+  "by_event_type": [...],
+  "outliers": [...]
+}</pre>
+        </div>
+
+        <div class="curl-command">
+          <div class="curl-label">cURL 示例</div>
+          <pre>curl http://localhost:3000/api/friction
+curl "http://localhost:3000/api/friction?department=急诊科"
+curl "http://localhost:3000/api/friction?shift=day&event_type=药物不良事件"</pre>
+        </div>
+
+        <button class="test-btn" onclick="testEndpoint('friction')">试用此接口</button>
+        <div class="test-result" id="friction-result"></div>
+      </div>
+    </div>
+
+    <!-- /api/nearmiss -->
+    <div class="endpoint" id="nearmiss-endpoint">
+      <div class="endpoint-header">
+        <span class="method">GET</span>
+        <span class="endpoint-path">/api/nearmiss</span>
+      </div>
+      <div class="endpoint-desc">
+        获取近 miss（差点出险）事件列表，基于孤立森林异常检测算法识别高风险信号
+      </div>
+      <div class="endpoint-body">
+        <div class="params">
+          <div class="section-title">请求参数（Query String）</div>
+          <div class="param-item">
+            <span class="param-name">department</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定科室的近 miss 事件</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">risk_level</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">按风险等级筛选（high、medium、low）</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">top</span>
+            <span class="param-type">number</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">返回前 N 条高风险事件（默认返回全部）</div>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="section-title">响应格式</div>
+          <pre class="example-response">{
+  "total": 12,
+  "events": [
+    {
+      "event_id": "NM0001",
+      "department": "急诊科",
+      "signal_type": "检验危急值",
+      "occurred_at": "2024-01-15T10:30:00",
+      "anomaly_score": 0.85,
+      "risk_level": "high",
+      "contributing_factors": ["上报耗时超过4小时", "存在修改记录"]
+    },
+    {
+      "event_id": "NM0002",
+      "department": "ICU",
+      "signal_type": "生命体征异常",
+      "anomaly_score": 0.72,
+      "risk_level": "medium"
+    }
+  ],
+  "by_department": [
+    { "department": "急诊科", "count": 5 },
+    { "department": "ICU", "count": 3 }
+  ],
+  "by_signal_type": [
+    { "signal_type": "检验危急值", "count": 6 },
+    { "signal_type": "药房退药", "count": 4 }
+  ]
+}</pre>
+        </div>
+
+        <div class="curl-command">
+          <div class="curl-label">cURL 示例</div>
+          <pre>curl http://localhost:3000/api/nearmiss
+curl "http://localhost:3000/api/nearmiss?risk_level=high"
+curl "http://localhost:3000/api/nearmiss?department=急诊科&top=5"</pre>
+        </div>
+
+        <button class="test-btn" onclick="testEndpoint('nearmiss')">试用此接口</button>
+        <div class="test-result" id="nearmiss-result"></div>
+      </div>
+    </div>
+
+    <!-- /api/summary -->
+    <div class="endpoint" id="summary-endpoint">
+      <div class="endpoint-header">
+        <span class="method">GET</span>
+        <span class="endpoint-path">/api/summary</span>
+      </div>
+      <div class="endpoint-desc">
+        获取汇总统计数据，用于综合看板的 KPI 卡片展示
+      </div>
+      <div class="endpoint-body">
+        <div class="params">
+          <div class="section-title">请求参数（Query String）</div>
+          <div class="param-item">
+            <span class="param-name">period</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">统计周期（day、week、month），默认全部</div>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="section-title">响应格式</div>
+          <pre class="example-response">{
+  "total_events": 210,
+  "avg_duration": 5.2,
+  "interruption_rate": 0.12,
+  "nearmiss_count": 12,
+  "top_department": "急诊科",
+  "trending": "up"  // up/down/stable
+}</pre>
+        </div>
+
+        <div class="curl-command">
+          <div class="curl-label">cURL 示例</div>
+          <pre>curl http://localhost:3000/api/summary
+curl "http://localhost:3000/api/summary?period=week"</pre>
+        </div>
+
+        <button class="test-btn" onclick="testEndpoint('summary')">试用此接口</button>
+        <div class="test-result" id="summary-result"></div>
+      </div>
+    </div>
+
+    <!-- /api/recommendations -->
+    <div class="endpoint" id="recommendations-endpoint">
+      <div class="endpoint-header">
+        <span class="method">GET</span>
+        <span class="endpoint-path">/api/recommendations</span>
+      </div>
+      <div class="endpoint-desc">
+        获取基于摩擦系数分析的改进建议，按优先级排序
+      </div>
+      <div class="endpoint-body">
+        <div class="params">
+          <div class="section-title">请求参数（Query String）</div>
+          <div class="param-item">
+            <span class="param-name">priority</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">按优先级筛选（高、中、低）</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">category</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">按类别筛选（科室、班次、事件类型）</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">department</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定科室的建议</div>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="section-title">响应格式</div>
+          <pre class="example-response">{
+  "total_recommendations": 5,
+  "recommendations": [
+    {
+      "id": "REC001",
+      "priority": "高",
+      "category": "科室",
+      "target": "急诊科",
+      "problem": "平均上报耗时 8.5h，超过 12 小时中阈值",
+      "recommendation": "建议简化上报流程，提供移动端填报入口",
+      "expected_improvement": "预计可将上报耗时降低 20-30%",
+      "current_value": 8.5,
+      "target_value": 12.0,
+      "created_at": "2024-01-15T10:30:00"
+    },
+    {
+      "id": "REC002",
+      "priority": "中",
+      "category": "班次",
+      "target": "夜班",
+      "problem": "夜班中断率 18%，高于平均值 50%",
+      "recommendation": "建议增加夜班人手或提供简化填报工具",
+      "expected_improvement": "预计可将中断率降低",
+      "current_value": 0.18,
+      "target_value": 0.12
+    }
+  ],
+  "summary": {
+    "by_priority": { "高": 1, "中": 2, "低": 2 },
+    "by_category": { "科室": 4, "班次": 1, "事件类型": 0 }
+  }
+}</pre>
+        </div>
+
+        <div class="curl-command">
+          <div class="curl-label">cURL 示例</div>
+          <pre>curl http://localhost:3000/api/recommendations
+curl "http://localhost:3000/api/recommendations?priority=高"
+curl "http://localhost:3000/api/recommendations?category=科室&department=急诊科"</pre>
+        </div>
+
+        <button class="test-btn" onclick="testEndpoint('recommendations')">试用此接口</button>
+        <div class="test-result" id="recommendations-result"></div>
+      </div>
+    </div>
+
+    <!-- /api/history/trend -->
+    <div class="endpoint" id="history-trend-endpoint">
+      <div class="endpoint-header">
+        <span class="method">GET</span>
+        <span class="endpoint-path">/api/history/trend</span>
+      </div>
+      <div class="endpoint-desc">
+        获取历史趋势数据，展示近 7 天/30 天的摩擦系数变化
+      </div>
+      <div class="endpoint-body">
+        <div class="params">
+          <div class="section-title">请求参数（Query String）</div>
+          <div class="param-item">
+            <span class="param-name">period</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">趋势周期：7d（近7天）或 30d（近30天），默认 7d</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">department</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">筛选特定科室的趋势数据</div>
+          </div>
+          <div class="param-item">
+            <span class="param-name">metric</span>
+            <span class="param-type">string</span>
+            <span class="param-required">可选</span>
+            <div class="param-desc">趋势指标：duration（耗时）、interruption（中率）、reopen（重新打开率）</div>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="section-title">响应格式</div>
+          <pre class="example-response">{
+  "period": "7d",
+  "trend_data": [
+    { "date": "2024-01-08", "avg_duration": 4.8, "event_count": 32 },
+    { "date": "2024-01-09", "avg_duration": 5.1, "event_count": 28 },
+    { "date": "2024-01-10", "avg_duration": 4.5, "event_count": 35 }
+  ],
+  "overall_trend": "down",  // down/up/stable
+  "change_percentage": -5.2,
+  "by_department": [
+    {
+      "department": "急诊科",
+      "trend": "up",
+      "change_percentage": 8.3
+    }
+  ],
+  "ascii_chart": "一图顶千言：显示趋势的 ASCII 文字图"
+}</pre>
+        </div>
+
+        <div class="curl-command">
+          <div class="curl-label">cURL 示例</div>
+          <pre>curl http://localhost:3000/api/history/trend
+curl "http://localhost:3000/api/history/trend?period=30d"
+curl "http://localhost:3000/api/history/trend?department=急诊科&metric=duration"</pre>
+        </div>
+
+        <button class="test-btn" onclick="testEndpoint('history/trend')">试用此接口</button>
+        <div class="test-result" id="history-trend-result"></div>
+      </div>
+    </div>
+
+    <!-- Error Codes -->
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <span style="background:#e74c3c;padding:0.25rem 0.75rem;border-radius:4px;font-weight:bold;font-size:0.85rem;">错误码</span>
+        <span style="margin-left:0.5rem;">标准错误响应格式</span>
+      </div>
+      <div class="endpoint-body">
+        <div class="response">
+          <div class="section-title">错误响应格式</div>
+          <pre>{
+  "error": "错误描述",
+  "code": "ERROR_CODE",
+  "details": {}  // 可选的详细信息
+}</pre>
+        </div>
+        <div class="params">
+          <div class="section-title">常见错误码</div>
+          <div class="param-item">
+            <span class="param-name">500</span>
+            <span class="param-desc">服务器内部错误 - Python 引擎执行失败或返回格式错误</span>
+          </div>
+          <div class="param-item">
+            <span class="param-name">404</span>
+            <span class="param-desc">接口不存在 - 请求了未定义的 API 路径</span>
+          </div>
+          <div class="param-item">
+            <span class="param-name">400</span>
+            <span class="param-desc">请求参数错误 - 参数格式不正确或缺少必填参数</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="#" class="back-to-top" title="返回顶部">↑</a>
+
+  <script>
+    async function testEndpoint(endpoint) {
+      const resultDiv = document.getElementById(endpoint === 'history/trend' ? 'history-trend-result' : `${endpoint}-result`);
+      resultDiv.innerHTML = '<p class="loading">正在请求...</p>';
+
+      try {
+        const baseUrl = window.location.origin;
+        const response = await fetch(`${baseUrl}/api/${endpoint}`);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        resultDiv.innerHTML = `
+          <div class="success">
+            <strong>请求成功 (${response.status})</strong>
+          </div>
+          <pre>${JSON.stringify(data, null, 2)}</pre>
+        `;
+      } catch (error) {
+        resultDiv.innerHTML = `
+          <div class="error">
+            <strong>请求失败</strong><br>
+            ${error.message}<br>
+            <small>提示：确保本地服务已启动（npm run serve 或 node dist/server.js）</small>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

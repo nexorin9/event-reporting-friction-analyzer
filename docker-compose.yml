@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Python 引擎服务
+  python-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: friction-analyzer-engine
+    volumes:
+      # 挂载数据目录（如果需要使用真实数据）
+      - ./data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python src/main.py --input data/simulated_events.csv --report-type all --format json
+    restart: unless-stopped
+
+  # Node.js CLI 服务（用于交互式分析）
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: friction-analyzer-cli
+    volumes:
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+    environment:
+      - NODE_ENV=production
+    command: node cli/dist/index.js friction --input /app/data/simulated_events.csv
+    profiles:
+      - cli
+
+  # Web 可视化服务
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: friction-analyzer-web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data:ro
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    command: node cli/dist/server.js
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: friction-analyzer-network
+    driver: bridge

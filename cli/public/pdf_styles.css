@@ -1,0 +1,129 @@
+/* PDF Print Styles for Event Reporting Friction Analyzer */
+
+@media print {
+  body {
+    font-family: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+    font-size: 12pt;
+    color: #333;
+  }
+
+  h1 {
+    color: #2c3e50;
+    font-size: 18pt;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+  }
+
+  h2 {
+    color: #34495e;
+    font-size: 14pt;
+    margin-top: 20px;
+    border-left: 3px solid #3498db;
+    padding-left: 8px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+  }
+
+  .summary-card {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+  }
+
+  .summary-card .value {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #2c3e50;
+  }
+
+  .summary-card .label {
+    color: #7f8c8d;
+    font-size: 10pt;
+    margin-top: 4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 11pt;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background: #3498db;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #f8f9fa;
+  }
+
+  .high {
+    color: #e74c3c;
+    font-weight: bold;
+  }
+
+  .medium {
+    color: #f39c12;
+    font-weight: bold;
+  }
+
+  .low {
+    color: #27ae60;
+  }
+
+  .recommendation {
+    background: #f8f9fa;
+    border-left: 3px solid #3498db;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 4px;
+  }
+
+  .priority-high {
+    border-left-color: #e74c3c;
+  }
+
+  .priority-medium {
+    border-left-color: #f39c12;
+  }
+
+  .priority-low {
+    border-left-color: #27ae60;
+  }
+
+  .footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 9pt;
+  }
+
+  /* Page break settings */
+  h2 {
+    page-break-before: auto;
+  }
+
+  .recommendation {
+    page-break-inside: avoid;
+  }
+}
+
+/* Page margins for A4 */
+@page {
+  size: A4;
+  margin: 15mm;
+}

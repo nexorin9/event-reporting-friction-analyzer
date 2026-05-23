@@ -1,0 +1,41 @@
+# Environment
+.env
+venv/
+.venv/
+virtualenv/
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.egg
+
+# Data (keep simulated_events.csv and sample_anonymized.csv)
+# data/
+
+# Cache
+.cache/
+tmp/
+temp/
+
+# Round metadata (not project files)
+score.json
+progress.txt
+*.tsv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

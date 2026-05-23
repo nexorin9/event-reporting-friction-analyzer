@@ -1,0 +1,19 @@
+# Crontab 示例配置
+# 将以下内容添加到 crontab: crontab -e
+
+# 每小时运行一次监控（每小时的第 5 分钟）
+5 * * * * /path/to/project/scripts/monitor.sh >> /var/log/friction-monitor.log 2>&1
+
+# 每天早上 8 点运行一次完整分析
+0 8 * * * /path/to/project/scripts/monitor.sh --full >> /var/log/friction-daily.log 2>&1
+
+# 每周一早上 9 点生成周报
+0 9 * * 1 /path/to/project/scripts/batch_analysis.sh --weekly >> /var/log/friction-weekly.log 2>&1
+
+# Windows Task Scheduler 配置
+# 在任务计划程序中创建任务，触发条件：
+# - 每天 8:00 AM 运行
+# - 运行时选择 "C:\path\to\project\scripts\monitor.bat"
+
+# 监控日志位置：项目根目录 logs/monitor.log
+# 告警日志位置：项目根目录 logs/alerts.log

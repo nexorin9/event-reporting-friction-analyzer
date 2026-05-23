@@ -1,0 +1,50 @@
+# 字段映射配置示例
+# 将实际 CSV 文件的列名映射到系统标准字段名
+#
+# 标准字段名说明：
+#   - event_id: 事件唯一标识
+#   - patient_id: 患者唯一标识
+#   - department: 科室名称
+#   - shift: 班次（白班/夜班）
+#   - event_type: 事件类型
+#   - occurred_at: 事件发生时间
+#   - reported_at: 事件上报时间
+#   - category: 事件分类
+#   - modified_count: 修改次数
+#   - reopened: 是否重新打开
+
+column_mapping:
+  # 事件基本信息
+  event_id: "事件ID"
+  patient_id: "患者编号"
+
+  # 时间和班次
+  department: "科室"
+  shift: "班次"
+  event_type: "事件类型"
+  occurred_at: "发生时间"
+  reported_at: "上报时间"
+
+  # 分类和状态
+  category: "分类"
+  modified_count: "修改次数"
+  reopened: "是否重开"
+
+# 日期格式配置（按优先级尝试解析）
+date_formats:
+  - "%Y-%m-%d %H:%M:%S"
+  - "%Y/%m/%d %H:%M:%S"
+  - "%Y-%m-%d"
+  - "%Y/%m/%d"
+
+# 是否自动填充缺失值
+fill_missing: true
+
+# 数值字段默认值
+numeric_defaults:
+  modified_count: 0
+
+# 枚举字段默认值
+enum_defaults:
+  reopened: "否"
+  shift: "白班"

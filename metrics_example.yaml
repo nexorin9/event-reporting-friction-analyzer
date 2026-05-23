@@ -1,0 +1,30 @@
+# Prometheus 配置示例
+# 将此文件保存为 prometheus.yml 并放入 Prometheus 配置目录
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # 摩擦系数分析器
+  - job_name: 'friction-analyzer'
+    static_configs:
+      - targets: ['localhost:3000']  # Web 服务地址
+    metrics_path: '/metrics'
+    scrape_interval: 1m
+
+  # 可选：如果使用独立的 metrics 端点
+  - job_name: 'friction-analyzer-metrics'
+    static_configs:
+      - targets: ['localhost:3001']  # 独立 metrics 端点
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+# 告警规则示例
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['localhost:9093']
+
+rule_files:
+  # - "alerts/*.yml"  # 告警规则文件

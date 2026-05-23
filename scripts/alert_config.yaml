@@ -1,0 +1,30 @@
+alarm:
+  # 告警阈值配置
+  friction_threshold: 10.0  # 平均上报耗时阈值（小时）
+  interruption_rate_threshold: 0.3  # 中断率阈值
+  nearmiss_count_threshold: 5  # 近 miss 事件数阈值
+
+# Webhook 配置（钉钉/飞书/企业微信）
+webhooks:
+  dingtalk:
+    enabled: true
+    url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN"
+    secret: "YOUR_SECRET"  # 如果使用加签模式
+  feishu:
+    enabled: false
+    url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_HOOK"
+  email:
+    enabled: false
+    smtp_host: "smtp.example.com"
+    smtp_port: 587
+    smtp_user: "alert@example.com"
+    smtp_password: "PASSWORD"
+    from_addr: "alert@example.com"
+    to_addrs:
+      - "admin@example.com"
+      - "nurse-manager@example.com"
+
+# 告警频率限制（避免重复告警）
+rate_limit:
+  max_alerts_per_hour: 3
+  cooldown_minutes: 20

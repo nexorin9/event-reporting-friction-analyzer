@@ -1,0 +1,40 @@
+# 不良事件上报摩擦系数分析器 - 配置文件示例
+# 复制此文件为 config.yaml 并根据实际环境修改
+
+# 科室映射表（英文键 -> 中文名）
+departments:
+  emergency: 急诊科
+  internal: 内科
+  surgery: 外科
+  pediatric: 儿科
+  obstetrics: 妇产科
+  icu: ICU
+  operating: 手术室
+  outpatient: 门诊
+  laboratory: 检验科
+
+# 班次定义
+shifts:
+  - name: 白班
+    start_hour: 8
+    end_hour: 18
+  - name: 夜班
+    start_hour: 18
+    end_hour: 8
+
+# 阈值配置
+thresholds:
+  duration_high: 24.0      # 上报耗时超过 24 小时为高摩擦
+  duration_medium: 12.0   # 上报耗时超过 12 小时为中等摩擦
+  interruption_rate_high: 0.3   # 中断率超过 30% 为高
+  nearmiss_high_risk_ratio: 0.1 # 高风险近 miss 占比超过 10% 为严重
+
+# 输出格式 (json/console)
+output_format: json
+
+# 缓存配置
+cache_enabled: true
+cache_size_limit_mb: 10    # 超过此大小启用缓存
+
+# 日志级别 (debug/info/warn/error)
+log_level: info
